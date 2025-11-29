@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Results — {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="pt-24 max-w-3xl mx-auto px-6">
+  <h2 class="text-2xl font-bold mb-4">Results — {{ quiz.title }}</h2>
+  <p class="mb-6 text-lg">
+    Score: <strong>{{ score }}%</strong> ({{ correct }} / {{ total }})
+  </p>
+
+  <div class="space-y-6">
+    {% for d in details %}
+      <div class="parchment-card p-4 rounded-xl shadow-sm">
+        <p class="font-semibold mb-2">{{ forloop.counter }}. {{ d.question.text }}</p>
+
+        <ul class="space-y-1">
+          {% for option in d.question.options.all %}
+            <li class="
+              {% if option.is_correct %}text-green-600 font-semibold{% endif %}
+              {% if d.selected and option.pk == d.selected.pk and not option.is_correct %}text-red-600 font-semibold{% endif %}
+            ">
+              {% if d.selected and option.pk == d.selected.pk %}→ {% endif %}{{ option.text }}
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if not d.selected %}
+          <p class="mt-2 text-gray-500 italic">You did not select an answer.</p>
+        {% endif %}
+
+        <p class="mt-2 font-semibold {% if d.is_correct %}text-green-600{% else %}text-red-600{% endif %}">
+          {% if d.is_correct %}Correct{% else %}Incorrect{% endif %}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-6">
+    <a href="{% url 'quiz_list' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition">
+      Back to quizzes
+    </a>
+  </div>
+</div>
+{% endblock %}

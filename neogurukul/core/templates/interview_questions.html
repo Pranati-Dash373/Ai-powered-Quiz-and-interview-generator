@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}🎯 AI Mock Interview - NeoGurukul{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-20 px-6">
+  <div class="bg-white shadow-lg rounded-2xl p-10 w-full max-w-3xl border border-gray-100">
+    
+    <h2 class="text-3xl font-bold text-center text-indigo-600 mb-8">
+      🎯 Personalized Mock Interview Questions
+    </h2>
+
+    {% if interview.generated_questions %}
+      <form method="post" action="{% url 'mock_interview_answer' interview.id %}" class="space-y-6">
+  {% csrf_token %}
+  {% for q in interview.generated_questions %}
+    <div class="p-6 bg-indigo-50 rounded-xl ...">
+      <p class="mb-3"><span class="font-semibold">Q{{ forloop.counter }}:</span> {{ q }}</p>
+
+      <!-- NOTE: no Django prefill here -->
+      <textarea
+        name="answer_{{ forloop.counter0 }}"
+        id="answer-{{ forloop.counter0 }}"
+        rows="3"
+        class="w-full border rounded-lg px-3 py-2"
+        placeholder="Type your answer here..."
+      ></textarea>
+    </div>
+  {% endfor %}
+
+  <button type="submit" class="bg-indigo-600 ...">Submit Answers</button>
+</form>
+
+<script>
+  // responses_json provided by view; safe to print because it's JSON
+  const existingAnswers = {{ responses_json|default:"[]"|safe }};
+  existingAnswers.forEach((ans, idx) => {
+    const ta = document.getElementById(`answer-${idx}`);
+    if (ta) ta.value = ans;
+  });
+</script>
+
+    {% else %}
+      <div class="text-center py-10">
+        <p class="text-gray-500 text-lg">No questions available. Please upload a resume first.</p>
+        <a href="{% url 'mock_interview' %}" 
+           class="mt-4 inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-5 rounded-lg shadow-md transition duration-200">
+          ⬆️ Upload Resume
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

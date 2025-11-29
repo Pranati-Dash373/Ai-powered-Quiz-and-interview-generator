@@ -1,0 +1,152 @@
+{# templates/accounts/dashboard.html #}
+{% extends "base.html" %}
+{% block title %}Dashboard — NeoGurukul{% endblock %}
+
+{% block content %}
+<div class="pt-24 max-w-7xl mx-auto px-6">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 rounded-full overflow-hidden ring-2 ring-yellow-300/60">
+        {% if profile.avatar %}
+          <img src="{{ profile.avatar.url }}" alt="Avatar" class="w-full h-full object-cover">
+        {% else %}
+          <div class="w-full h-full flex items-center justify-center bg-white border">
+            <i data-lucide="user" class="w-8 h-8 text-gray-500"></i>
+          </div>
+        {% endif %}
+      </div>
+      <div>
+        <h1 class="text-2xl font-baloo font-bold">Namaste, {{ request.user.first_name|default:request.user.username }} 👋</h1>
+        <p class="text-sm text-muted">Role: {{ profile.get_role_display }}</p>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <a href="{% url 'profile_edit' %}" class="border-2 border-accent text-accent hover:bg-accent hover:text-white px-5 py-2 rounded-lg transition-all flex items-center">
+        <i data-lucide="edit-3" class="w-4 h-4 mr-2"></i> Edit Profile
+      </a>
+      <a href="{% url 'logout' %}" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-5 py-2 rounded-lg transition-all flex items-center">
+        <i data-lucide="log-out" class="w-4 h-4 mr-2"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="parchment-card rounded-xl p-6">
+      <div class="flex items-center gap-3 mb-2">
+        <i data-lucide="star" class="w-5 h-5 text-accent"></i>
+        <span class="text-sm text-muted">Wisdom Points</span>
+      </div>
+      <div class="text-3xl font-baloo text-primary">{{ stats.points }}</div>
+    </div>
+    <div class="parchment-card rounded-xl p-6">
+      <div class="flex items-center gap-3 mb-2">
+        <i data-lucide="file-check-2" class="w-5 h-5 text-accent"></i>
+        <span class="text-sm text-muted">Quizzes Taken</span>
+      </div>
+      <div class="text-3xl font-baloo text-primary">{{ stats.quizzes_taken }}</div>
+    </div>
+    <div class="parchment-card rounded-xl p-6">
+      <div class="flex items-center gap-3 mb-2">
+        <i data-lucide="file-plus-2" class="w-5 h-5 text-accent"></i>
+        <span class="text-sm text-muted">Quizzes Created</span>
+      </div>
+      <div class="text-3xl font-baloo text-primary">{{ stats.quizzes_created }}</div>
+    </div>
+    <div class="parchment-card rounded-xl p-6">
+      <div class="flex items-center gap-3 mb-2">
+        <i data-lucide="trending-up" class="w-5 h-5 text-accent"></i>
+        <span class="text-sm text-muted">Streak</span>
+      </div>
+      <div class="text-3xl font-baloo text-primary">🔥 3 days</div>
+    </div>
+  </div>
+
+  <!-- Role-based sections -->
+  <div class="mt-10 grid lg:grid-cols-3 gap-8">
+    <!-- Left: Continue learning / Create -->
+    <div class="lg:col-span-2 space-y-6">
+      {% if profile.role == 'student' %}
+        <div class="parchment-card rounded-xl p-6">
+          <h2 class="text-xl font-baloo font-semibold mb-4">Continue Learning</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="#" class="border-2 border-accent text-accent hover:bg-accent hover:text-white px-5 py-4 rounded-lg transition-all flex items-center justify-between">
+              <span>Take a Quick Quiz</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-5 py-4 rounded-lg transition-all flex items-center justify-between">
+              <span>Chat with AI Guru</span>
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      {% elif profile.role == 'teacher' %}
+        <div class="parchment-card rounded-xl p-6">
+          <h2 class="text-xl font-baloo font-semibold mb-4">Create & Manage</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="#" class="border-2 border-accent text-accent hover:bg-accent hover:text-white px-5 py-4 rounded-lg transition-all flex items-center justify-between">
+              <span>Create New Quiz</span>
+              <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-5 py-4 rounded-lg transition-all flex items-center justify-between">
+              <span>Review Student Results</span>
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      {% else %}
+        <div class="parchment-card rounded-xl p-6">
+          <h2 class="text-xl font-baloo font-semibold mb-4">Admin Panel</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="/admin/" class="border-2 border-accent text-accent hover:bg-accent hover:text-white px-5 py-4 rounded-lg transition-all flex items-center justify-between">
+              <span>Open Django Admin</span>
+              <i data-lucide="settings" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-5 py-4 rounded-lg transition-all flex items-center justify-between">
+              <span>Platform Analytics</span>
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Recent activity placeholder -->
+      <!-- Recent Quizzes -->
+<div class="parchment-card rounded-xl p-6 mt-6">
+  <h2 class="text-xl font-baloo font-semibold mb-4">Recently Attempted Quizzes</h2>
+  {% if recent_quizzes %}
+    <ul class="space-y-2">
+      {% for result in recent_quizzes %}
+        <li class="flex justify-between items-center">
+          <span>{{ result.quiz.title }}</span>
+          <span class="text-sm text-muted">{{ result.score }}% — {{ result.taken_at|date:"M d, Y" }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-sm text-gray-500 italic">You haven't attempted any quizzes yet.</p>
+  {% endif %}
+</div>
+
+
+    <!-- Right: Profile card -->
+    <div class="space-y-6">
+      <div class="parchment-card rounded-xl p-6">
+        <h3 class="text-lg font-baloo font-semibold mb-3">Your Profile</h3>
+        <p class="text-sm text-muted mb-4">{{ profile.bio|default:"Tell us about your learning goals." }}</p>
+        <a href="{% url 'profile_edit' %}" class="hero-button w-full text-center py-3">Update Profile</a>
+      </div>
+
+      <div class="parchment-card rounded-xl p-6">
+        <h3 class="text-lg font-baloo font-semibold mb-3">Quick Links</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-primary underline" href="#">Start a New Quiz</a></li>
+          <li><a class="text-primary underline" href="#">Open AI Tutor</a></li>
+          <li><a class="text-primary underline" href="#">Browse Study Sets</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

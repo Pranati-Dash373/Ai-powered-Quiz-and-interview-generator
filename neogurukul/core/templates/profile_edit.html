@@ -1,0 +1,37 @@
+{# templates/accounts/profile_edit.html #}
+{% extends "base.html" %}
+{% block title %}Edit Profile — NeoGurukul{% endblock %}
+{% block content %}
+<div class="pt-24 max-w-2xl mx-auto px-6">
+  <div class="parchment-card rounded-xl p-8">
+    <h1 class="text-2xl font-baloo font-bold mb-6">Edit Profile</h1>
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <div>
+        <label class="block text-sm font-medium mb-2">Avatar</label>
+        <input type="file" name="avatar" accept="image/*"
+               class="block w-full text-sm file:mr-4 file:py-2 file:px-4
+                      file:rounded-lg file:border-0
+                      file:text-white file:bg-primary hover:file:opacity-90
+                      border border-gray-300 rounded-lg p-2 bg-white">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">Role</label>
+        {{ form.role }}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">Bio</label>
+        {{ form.bio }}
+      </div>
+
+      <div class="flex gap-3">
+        <button class="hero-button px-8">Save Changes</button>
+        <a href="{% url 'dashboard' %}" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-lg transition-all">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Your Interview Answers — NeoGurukul{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-20 px-6">
+  <div class="bg-white shadow-lg rounded-2xl p-10 w-full max-w-3xl border border-gray-100">
+    <h2 class="text-3xl font-bold text-center text-indigo-600 mb-8">
+      ✅ Your Interview Answers
+    </h2>
+
+    {% if responses %}
+      <div class="space-y-6">
+        {% for item in responses %}
+          <div class="p-6 bg-gray-50 rounded-xl border border-gray-200">
+            <p class="font-semibold text-gray-800 mb-2">
+              Q{{ forloop.counter }}: {{ item.question }}
+            </p>
+            <p class="text-gray-700 whitespace-pre-line">
+              <span class="font-semibold text-indigo-600">Your answer:</span><br>
+              {{ item.answer|default:"(No answer given)" }}
+            </p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-gray-500">No answers submitted.</p>
+    {% endif %}
+
+    <div class="mt-8 text-center">
+      <a href="{% url 'mock_interview' %}" 
+         class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition">
+        🔁 Try Another Mock Interview
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

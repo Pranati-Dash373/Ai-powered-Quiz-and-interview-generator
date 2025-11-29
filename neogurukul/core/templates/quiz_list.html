@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Quizzes{% endblock %}
+{% block content %}
+<div class="pt-24 max-w-3xl mx-auto px-6">
+  <h1 class="text-2xl font-bold mb-6">Available Quizzes</h1>
+  <ul class="space-y-4">
+    {% for quiz in quizzes %}
+      <li class="parchment-card p-4 rounded-xl">
+        <h2 class="text-lg font-semibold">
+          <a href="{% url 'quiz_detail' quiz.pk %}" class="text-primary">{{ quiz.title }}</a>
+        </h2>
+        <p class="text-muted">{{ quiz.description|truncatewords:20 }}</p>
+      </li>
+    {% empty %}
+      <p>No quizzes yet.</p>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
